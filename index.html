@@ -5,6 +5,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bg-blur"></div>
+<div class="bg-dim"></div>
+
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -68,10 +71,20 @@ if (!isPS4) {
     }
 }
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
+<div class="topbar">
+  <div class="sys">
+    <img src="includes/Star.png" alt="Star">
+    <span>PS4 [5.05] 7.00 - 14.02 FW</span>
+    <span class="badge">GoldHEN</span>
+  </div>
+  <div class="right">
+    <div class="star"><img src="includes/coin.png" alt="Coin">× 00</div>
+    <div class="star"><img src="includes/Star.png" alt="Star">× 0</div>
+    <span class="ver">v2.4b19.3</span>
+  </div>
+</div>
+
+<h1 id=msgs style="font-size: 30px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
 <div id=barwrap>
   <div id=barcard>
     <div id=barlabel><span>Loading GoldHEN v2.4b19.3...</span><span id=barpct>Please Wait</span></div>
