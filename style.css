@@ -1,6 +1,7 @@
+/* ===== Mario Theme — PS4 GoldHEN Host ===== */
 html {
-    background-color: #ffffff;
-    color: #111111;
+    background-color: #5c94fc;
+    color: #ffffff;
     text-align: center;
     overflow: hidden;
 }
@@ -13,9 +14,9 @@ body {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: #5c94fc;
     transform: translateZ(0);
-    color: #111111;
+    color: #ffffff;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
@@ -23,23 +24,114 @@ h1 {
     position: relative;
     z-index: 1;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    letter-spacing: 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
     font-size: 25px;
-    color: #111111;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.5);
 }
 
 a {
     text-decoration: none;
 }
 
-hr {
-    width: 92%;
-    margin-left: auto;
-    margin-right: auto;
-    border: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+/* ===== Background Blur & Dim Layers ===== */
+.bg-blur,
+.bg-dim {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.bg-blur {
+    z-index: -2;
+    background: url("includes/background.jpg") center / cover no-repeat fixed;
+    filter: blur(4px);
+    transform: scale(1.05);
+    transform-origin: center;
+}
+
+.bg-dim {
+    z-index: -1;
+    background: rgba(8, 14, 40, 0.45);
+}
+
+/* ===== Top Bar ===== */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: rgba(10, 22, 60, 0.45);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.topbar .sys {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.topbar .sys img {
+    width: 26px;
+    height: 26px;
+}
+
+.topbar .badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffd700, #e0a800);
+    color: #4a3500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.topbar .right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.topbar .right .star {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.topbar .right img {
+    width: 22px;
+    height: 22px;
+}
+
+.topbar .ver {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+#msgs {
+    padding-top: 92px;
 }
 
 #msgs::after {
@@ -47,14 +139,14 @@ hr {
     position: absolute;
     top: 100%;
     left: 50%;
-    width: 380px;
-    height: 380px;
+    width: 280px;
+    height: 280px;
     margin-top: 37px;
-    margin-left: -190px;
+    margin-left: -140px;
     z-index: -1;
     pointer-events: none;
     background:
-        url("includes/NABEELLOGO.svg") center / contain no-repeat;
+        url("includes/NABEELLOGO.png") center / contain no-repeat;
 }
 
 @media (orientation: portrait) {
@@ -75,11 +167,12 @@ hr {
 }
 
 #barcard {
-    border: 1px solid #d0d4da;
-    border-radius: 10px;
-    padding: 12px 16px;
-    background: #ffffff;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 14px;
+    padding: 14px 18px;
+    background: rgba(10, 22, 60, 0.55);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
     text-align: left;
 }
 
@@ -89,32 +182,37 @@ hr {
     align-items: center;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 18px;
-    color: #111111;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     margin-bottom: 10px;
 }
 
 #barpct {
-    font-weight: 600;
-    color: #555;
+    font-weight: 700;
+    color: #ffd700;
 }
 
 #bartrack {
-    height: 10px;
-    background: #e8eaee;
-    border-radius: 6px;
+    height: 12px;
+    background: rgba(0,0,0,0.45);
+    border-radius: 8px;
     overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
 }
 
 #barfill {
     height: 100%;
     width: 0%;
-    border-radius: 6px;
+    border-radius: 8px;
     background: linear-gradient(90deg, #1e6fe0, #27c46b);
+    box-shadow: 0 0 12px rgba(39,196,107,0.55);
     transition: width 0.3s ease;
 }
 
 #barfill.red {
     background: #d9342b;
+    box-shadow: 0 0 12px rgba(217,52,43,0.6);
 }
 
 #barfill.gold {
@@ -135,10 +233,13 @@ hr {
 
 #doneMsg {
     text-align: center;
-    font-size: 22px;
+    font-size: 20px;
+    font-weight: 600;
     margin-top: 14px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-#doneMsg.ok  { color: #1f9d55; }
-#doneMsg.bad { color: #d9342b; }
+#doneMsg.ok  { color: #4ade80; }
+#doneMsg.bad { color: #f87171; }
